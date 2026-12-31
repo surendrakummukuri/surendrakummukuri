@@ -1,0 +1,131 @@
+{
+  "username": "surendrakummukuri",
+  "header": {
+    "name": "SURENDRA",
+    "role": "AI/ML & Python Backend Developer",
+    "location": "Hyderabad, India",
+    "avatar": "profile/avatar.png"
+  },
+  "about": [
+    {
+      "message": "building FastAPI backends & AI tools from SQL to the last endpoint",
+      "date": "today"
+    },
+    {
+      "message": "exploring Machine Learning, NLP & pluggable LLM workflows",
+      "date": "this week"
+    },
+    {
+      "message": "shipped portfolio v1 with live demos for ShopKart, PA AI & Resume Builder",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "built PA AI bridging a web UI with a Telegram bot via FastAPI",
+      "date": "Dec 2026"
+    },
+    {
+      "message": "graduating B.Tech in AI & ML (JNTUK) — open to backend & AI roles",
+      "date": "2026"
+    },
+    {
+      "message": "init: started B.Tech in AI & ML at Sree Vahini Institute of Science & Tech",
+      "date": "2022"
+    }
+  ],
+  "stack": [
+    { "name": "Python", "icon": "siPython" },
+    { "name": "FastAPI", "icon": "siFastapi" },
+    { "name": "SQLite", "icon": "siSqlite" },
+    { "name": "JavaScript", "icon": "siJavascript" },
+    { "name": "TypeScript", "icon": "siTypescript" },
+    { "name": "React", "icon": "siReact" },
+    { "name": "Alpine.js", "icon": "siAlpinedotjs" },
+    { "name": "Tailwind CSS", "icon": "siTailwindcss" },
+    { "name": "HTML5", "icon": "siHtml5" },
+    { "name": "CSS", "icon": "siCss" },
+    { "name": "Vite", "icon": "siVite" },
+    { "name": "Jinja2", "icon": "siJinja" },
+    { "name": "Telegram", "icon": "siTelegram" },
+    { "name": "Git", "icon": "siGit" },
+    { "name": "GitHub", "icon": "siGithub" },
+    { "name": "Linux", "icon": "siLinux" }
+  ],
+  "projects": [
+    {
+      "name": "shopkart",
+      "url": "https://github.com/surendrakummukuri/shopkart",
+      "description": "E-commerce REST API with auth, product catalog, cart, and atomic orders using FastAPI and SQLite.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["FastAPI", "SQLite", "REST API"]
+    },
+    {
+      "name": "pa-ai",
+      "url": "https://github.com/surendrakummukuri/pa-ai",
+      "description": "AI personal assistant connecting a FastAPI service, Telegram bot, and pluggable LLM providers.",
+      "language": "Python",
+      "languageColor": "#3572A5",
+      "tags": ["LLMs", "Telegram", "FastAPI"]
+    },
+    {
+      "name": "resume-builder",
+      "url": "https://github.com/surendrakummukuri/resume-builder",
+      "description": "Live-updating resume builder with Alpine.js, Jinja2 rendering, SQLite drafts, and PDF export.",
+      "language": "HTML",
+      "languageColor": "#e34c26",
+      "tags": ["Alpine.js", "Jinja2", "PDF"]
+    },
+    {
+      "name": "surendrakummukuri.github.io",
+      "url": "https://github.com/surendrakummukuri/surendrakummukuri.github.io",
+      "description": "Editorial portfolio with built-in interactive demos for ShopKart, PA AI, and Resume Builder.",
+      "language": "TypeScript",
+      "languageColor": "#3178c6",
+      "tags": ["React", "Vite", "Tailwind"]
+    }
+  ],
+  "links": [
+    {
+      "label": "GitHub",
+      "sub": "@surendrakummukuri",
+      "url": "https://github.com/surendrakummukuri",
+      "icon": "siGithub"
+    },
+    {
+      "label": "LinkedIn",
+      "sub": "surendra-kummukuri",
+      "url": "https://www.linkedin.com/in/surendra-kummukuri-2548762a5",
+      "icon": "linkedin"
+    },
+    {
+      "label": "Portfolio",
+      "sub": "surendrakummukuri.github.io",
+      "url": "https://surendrakummukuri.github.io/",
+      "icon": "globe"
+    },
+    {
+      "label": "Email",
+      "sub": "surendrakummukuri@gmail.com",
+      "url": "mailto:surendrakummukuri@gmail.com",
+      "icon": "siGmail"
+    }
+  ],
+  "theme": {
+    "light": {
+      "card": "#FBF3EC",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "secondary": "#7A5E5A",
+      "squares": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"],
+      "portrait": ["#F7DBD6", "#F3B6AE", "#EC877D", "#E14E47", "#CA181E", "#960B10", "#550509"]
+    },
+    "dark": {
+      "card": "#140A0B",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "secondary": "#A98F8B",
+      "squares": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"],
+      "portrait": ["#3D0A0E", "#641016", "#8F141A", "#BD1920", "#E12E34", "#F46468", "#FFA3A5"]
+    }
+  }
+}
