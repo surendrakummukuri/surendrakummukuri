@@ -383,10 +383,10 @@ async function renderHeader(config, theme, mode, portraitCells) {
 
   const rng = seededRandom(1337);
   const nameRects = [];
-  const bgDimColors = mode === 'dark' ? ['#1E0D0D', '#2A1111', '#381314'] : ['#F4E7E2', '#EED9D3', '#E8CBC4'];
-  const letterLit = mode === 'dark' ? '#FF4D52' : '#D91218';
-  const letterPeak = mode === 'dark' ? '#FF7578' : '#9A0B10';
-  const letterAlt = mode === 'dark' ? '#E1141A' : '#E1141A';
+  const bgDimColors = theme.gridDim || (mode === 'dark' ? ['#0C1A1F', '#10242B', '#16313A'] : ['#E4F2F1', '#D4E9E8', '#C0DDDC']);
+  const letterLit = theme.squares[3];
+  const letterPeak = theme.squares[4];
+  const letterAlt = mode === 'dark' ? theme.squares[2] : theme.squares[3];
 
   for (let r = 0; r < gridRows; r += 1) {
     for (let c = 0; c < gridCols; c += 1) {
@@ -460,13 +460,13 @@ ${Array.from({ length: 8 }, (_, i) => {
     </clipPath>
     <linearGradient id="${gradId}" x1="0" y1="0" x2="1" y2="0">
       <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${mode === 'dark' ? '#FFD7D8' : '#FFFFFF'}" stop-opacity="${mode === 'dark' ? '0.45' : '0.6'}"/>
+      <stop offset="50%" stop-color="${theme.sweep || '#FFFFFF'}" stop-opacity="${mode === 'dark' ? '0.42' : '0.6'}"/>
       <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
     </linearGradient>
   </defs>
 
   <!-- Left 40x40 portrait frame -->
-  <rect x="${pX0 - 8}" y="${pY0 - 8}" width="${(40 * pPitch + 16).toFixed(1)}" height="${(40 * pPitch + 16).toFixed(1)}" rx="10" fill="${mode === 'dark' ? '#0D0607' : '#F6ECE4'}" stroke="${theme.border}" stroke-width="1"/>
+  <rect x="${pX0 - 8}" y="${pY0 - 8}" width="${(40 * pPitch + 16).toFixed(1)}" height="${(40 * pPitch + 16).toFixed(1)}" rx="10" fill="${theme.portraitFrame || theme.card}" stroke="${theme.border}" stroke-width="1"/>
   ${portraitRects.join('')}
 
   <!-- Right top micro status bar -->
@@ -599,7 +599,7 @@ async function renderStack(config, theme, mode) {
 
     return `
   <g class="tile" style="animation-delay:${delay}s">
-    <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${mode === 'dark' ? '#1C0E10' : '#F6ECE4'}" stroke="${theme.border}" stroke-width="1"/>
+    <rect x="${x}" y="${y}" width="${tileW}" height="${tileH}" rx="10" fill="${theme.surface || theme.squares[0]}" stroke="${theme.border}" stroke-width="1"/>
     <rect x="${x + 10}" y="${y + 10}" width="6" height="6" rx="1.2" fill="${theme.squares[2]}"/>
     <g transform="translate(${x + tileW / 2 - 14}, ${y + 21}) scale(${(28 / 24).toFixed(3)})">
       <path d="${iconD}" fill="${iconFill}"/>
@@ -729,9 +729,10 @@ async function renderLanguages(data, theme, mode) {
 
   // Monochrome-red ramp with high separation for up to 6 entries
   const swatchColors =
-    mode === 'dark'
-      ? ['#FF5A5E', '#E1141A', '#A81820', '#6E1218', '#D9A09B', '#4A2528']
-      : ['#9A0B10', '#E1141A', '#F07167', '#F4A9A0', '#B07069', '#D6B9B4'];
+    theme.languageSwatches ||
+    (mode === 'dark'
+      ? [theme.squares[4], theme.squares[3], theme.squares[2], theme.squares[1], theme.secondary, theme.border]
+      : [theme.squares[4], theme.squares[3], theme.squares[2], theme.squares[1], theme.secondary, theme.border]);
 
   const cellLang = [];
   langs.forEach((lang, idx) => {
@@ -854,7 +855,7 @@ async function renderStreak(data, theme, mode) {
         const delay = (0.8 + streakDayIdx * 0.08).toFixed(2);
         streakDayIdx += 1;
         cells.push(
-          `<rect class="stk-day" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${mode === 'dark' ? '#FF5A5E' : '#9A0B10'}" stroke="${mode === 'dark' ? '#FBF3EC' : '#1E0B0C'}" stroke-width="1"/>`
+          `<rect class="stk-day" style="animation-delay:${delay}s" x="${x}" y="${y}" width="${sq}" height="${sq}" rx="2.5" fill="${theme.squares[4]}" stroke="${theme.text}" stroke-width="1"/>`
         );
       } else {
         const waveDelay = ((wIdx / Math.max(1, weeks.length)) * 0.65).toFixed(2);
@@ -940,7 +941,7 @@ async function renderStreak(data, theme, mode) {
   <text class="mono secondary" x="${gX0}" y="${legY}" font-size="10">Less</text>
   ${legendScale}
   <text class="mono secondary" x="${gX0 + 120}" y="${legY}" font-size="10">More</text>
-  <rect x="${gX0 + 185}" y="${legY - 9}" width="11" height="11" rx="2" fill="${mode === 'dark' ? '#FF5A5E' : '#9A0B10'}" stroke="${mode === 'dark' ? '#FBF3EC' : '#1E0B0C'}" stroke-width="1"/>
+  <rect x="${gX0 + 185}" y="${legY - 9}" width="11" height="11" rx="2" fill="${theme.squares[4]}" stroke="${theme.text}" stroke-width="1"/>
   <text class="mono secondary" x="${gX0 + 202}" y="${legY}" font-size="10">Longest streak</text>
   <line x1="${panelX - 28}" y1="68" x2="${panelX - 28}" y2="270" stroke="${theme.border}" stroke-width="1"/>
   ${metricsSvg}
